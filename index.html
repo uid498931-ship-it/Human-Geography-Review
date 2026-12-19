@@ -6599,9 +6599,49 @@ html[data-theme="dark"] .mm-side{box-shadow:-10px 0 28px rgba(0,0,0,.36)}
       pop.style.left = Math.round(left) + 'px';
       pop.style.top = Math.round(top) + 'px';
     }
+    var glDown = null, glTabFocus = null;
+    document.addEventListener('mousedown', function(e){
+      var el = e.target && e.target.closest ? e.target.closest('.gl') : null;
+      glDown = el ? { x: e.clientX, y: e.clientY } : null;
+      if(el && el.hasAttribute('tabindex')){
+        glTabFocus = el;
+        el.removeAttribute('tabindex');
+      }
+    }, true);
+    document.addEventListener('mouseup', function(){
+      if(!glTabFocus) return;
+      var el = glTabFocus;
+      glTabFocus = null;
+      setTimeout(function(){
+        if(el && !el.hasAttribute('tabindex')) el.setAttribute('tabindex', '0');
+      }, 0);
+    }, true);
     document.addEventListener('click', function(e){
       var el = e.target && e.target.closest ? e.target.closest('.gl') : null;
       if(el){
+        if(glDown){
+          var gdx = Math.abs((e.clientX || 0) - glDown.x), gdy = Math.abs((e.clientY || 0) - glDown.y);
+          glDown = null;
+          if(gdx > 4 || gdy > 4){
+            e.preventDefault();
+            e.stopPropagation();
+            return;
+          }
+        }
+        var sel = window.getSelection ? window.getSelection() : null;
+        if(sel && !sel.isCollapsed && sel.rangeCount && sel.toString()){
+          var selInGl = false;
+          try{
+            for(var si = 0; si < sel.rangeCount; si++){
+              if(sel.getRangeAt(si).intersectsNode(el)){ selInGl = true; break; }
+            }
+          }catch(err){}
+          if(selInGl){
+            e.preventDefault();
+            e.stopPropagation();
+            return;
+          }
+        }
         e.preventDefault();
         e.stopPropagation();
         openPop(el);
@@ -6609,8 +6649,7 @@ html[data-theme="dark"] .mm-side{box-shadow:-10px 0 28px rgba(0,0,0,.36)}
       }
       if(e.target && e.target.closest && e.target.closest('#glPop')) return;
       closePop();
-    });
-    document.addEventListener('keydown', function(e){
+    });    document.addEventListener('keydown', function(e){
       if(e.key === 'Escape' || e.key === 'Esc'){ closePop(); return; }
       if((e.key === 'Enter' || e.key === ' ') && e.target && e.target.classList && e.target.classList.contains('gl')){
         e.preventDefault();
