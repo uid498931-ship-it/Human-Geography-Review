@@ -2,7 +2,9 @@
 
 在线访问：https://uid498931-ship-it.github.io/Human-Geography-Review/
 
-《人文地理学》离线复习页面，包含十章考点、关键词填空自测、聚焦阅读、收藏、批注笔记、内容编辑与数据备份等。
+题库清单（独立页面）：https://uid498931-ship-it.github.io/Human-Geography-Review/tiku/
+
+《人文地理学》离线复习页面，包含十章考点、关键词填空自测、聚焦阅读、收藏、批注笔记、内容编辑与数据备份等；题库清单按题型整理 529 题，与考点清单位于同一仓库但独立成页。
 
 本页面由 [course-review-site](https://github.com/uid498931-ship-it/course-review-site) Skill 的流程整理制作，也可以用它把其他课程的网课章节、老师提纲、教材 PDF 和课件整理成同样的单文件 HTML 学习站。
 
